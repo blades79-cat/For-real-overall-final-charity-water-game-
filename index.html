@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Charity: Water — Cat Drop</title>
+  <meta name="description" content="Catch happy cat water drops, avoid angry molecules. Time-based play with milestones, sound, and celebration." />
+  <!-- Brand-adjacent font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="brand-header">
+    <!-- Official charity: water logo (SVG) -->
+    <img
+      class="cw-logo"
+      src="https://www.charitywater.org/assets/images/logos/cw-logo.svg"
+      alt="charity: water logo"
+      width="180"
+      height="36"
+      decoding="async"
+    />
+  </header>
+
+  <div class="wrapper">
+    <h1>Water Drop</h1>
+    <p class="tag">Catch the <strong>happy cat</strong> drops (+10). Avoid the <strong>angry</strong> ones (−15 &amp; lose a life). The game ends when the <strong>timer</strong> hits 0.</p>
+
+    <div class="hudbar">
+      <div class="hud">
+        <div>Score: <span id="score">0</span></div>
+        <div>Lives: <span id="lives">3</span></div>
+        <div>Time: <span id="time">45</span>s</div>
+        <div>Best: <span id="best">0</span></div>
+      </div>
+      <div class="hud">
+        <label for="difficulty" class="sr-only">Difficulty</label>
+        <select id="difficulty" title="Difficulty">
+          <option value="easy">Easy</option>
+          <option value="normal" selected>Normal</option>
+          <option value="hard">Hard</option>
+        </select>
+        <button id="start" class="primary">Start</button>
+        <button id="reset" title="Reset">Reset</button>
+        <button id="pause" aria-pressed="false" title="Pause (Space)">Pause</button>
+        <button id="mute" aria-pressed="false" title="Sound">🔊</button>
+      </div>
+    </div>
+
+    <!-- Milestone banner -->
+    <div id="milestone" class="milestone" hidden aria-live="polite"></div>
+
+    <div class="stage" id="stage">
+      <canvas id="game" role="img" aria-label="Catch happy cat drops and avoid angry molecules."></canvas>
+      <div id="float-layer"></div>
+
+      <!-- Touch arrows -->
+      <div class="touch" aria-hidden="true">
+        <button id="left">◀</button>
+        <button id="right">▶</button>
+      </div>
+
+      <!-- Start overlay -->
+      <div id="startOverlay" class="overlay">
+        <div class="card">
+          <h2>How to Play</h2>
+          <ul>
+            <li>Catch <strong>happy cat drops</strong> (+10). Missing a good drop costs a life.</li>
+            <li>Avoid <strong>angry molecules</strong> (−15 &amp; lose a life).</li>
+            <li>Difficulty changes the <em>timer</em> and the game’s <em>pace</em>.</li>
+            <li>Controls: ◀ ▶ or A/D • Space = pause • Drag/tap on mobile.</li>
+          </ul>
+          <button id="startOverlayBtn" class="primary">Start Game</button>
+        </div>
+      </div>
+
+      <!-- End overlay -->
+      <div id="endOverlay" class="overlay" hidden>
+        <div class="card">
+          <h2 id="endTitle">Time!</h2>
+          <p>Your score: <strong id="finalScore">0</strong></p>
+          <p>Best: <strong id="finalBest">0</strong></p>
+          <button id="playAgain" class="primary">Play Again</button>
+          <p class="small">Thanks for playing!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <small>
+      Learn more at <a href="https://www.charitywater.org/" target="_blank" rel="noopener">charity: water</a> •
+      <a href="https://www.charitywater.org/donate" target="_blank" rel="noopener">Donate</a>
+    </small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
